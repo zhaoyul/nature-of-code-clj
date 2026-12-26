@@ -6,6 +6,21 @@
 
 完整中文正文、行内原书术语、公式及 387 处图注均保留。原 Org 和转换后的 Markdown 存档保留在 `resources/translations/the-nature-of-code/`；阅读页展示重写后的 Clojure 程序。书末索引的 12 段缩进词条是纯文本，不计入 538 段程序。浏览器运行的 JavaScript 文件由 ClojureScript 编译生成。
 
+## 练习与答案
+
+按本仓库 2024 版中文译稿逐题核对，第 0 至 11 章共有 152 道编号练习。第 9 章的三组连续题号已分别展开。每章另有一道生态系统项目，以 `章号.P` 表示。各章正文相应段落后有折叠答案，包含思路、Clojure 表达式与计算结果。开放题给出一种实现方案，涉及绘图、设备输入或训练数据的题目以核心步骤和样本说明。
+
+在项目根目录运行 `clojure -M -m noc.answer-book` 生成独立的 `answers.html`。浏览器直接打开即可离线按题号或关键词查找。题干按译稿摘编，完整题目与配图见对应章节。以下代码可在项目 REPL 中运行。
+
+```clojure
+(require '[noc.answers :as a] :reload)
+(a/solve "0.2")  ;; 1/221
+(a/solve "9.9")  ;; 两种适应度下的五组对照实验
+(a/solve "5.P")  ;; 生态系统项目
+```
+
+源码位于 `src/noc/answers.clj`。每个答案包含题号、标题、说明与一个独立表达式。修改后重新生成离线页并运行 `clojure -M:test`，检查译稿题号、各章嵌入位置及读回求值结果。可选的 `./scripts/check-models` 使用 Node.js 在 ClojureScript 中检查全部模型及绘图指令。真实画布仍由浏览器验证页检查。
+
 ## 启动
 
 需要 Java 17+ 和 Clojure CLI。无需 npm、Node 或独立 Processing 窗口。首次启动下载 Maven 依赖并编译浏览器程序。
@@ -25,6 +40,16 @@ clj-nrepl-eval -p 7878 '(user/reset)'
 `(user/reset)` 重载模型、重编译 Quil 并刷新 Clerk。也可从 Emacs/CIDER 连接 `localhost:7878`，直接求值、查看状态，修改代码后调用该入口。本项目使用普通函数与不可变数据，未引入 Integrant。
 
 服务重启后，若 `clj-nrepl-eval` 仍持有旧会话而出现超时，可运行 `clj-nrepl-eval -p 7878 --reset-session "(+ 1 1)"` 更新 CLI 会话。
+
+## 课堂演示：质量会改变下落速度吗？
+
+在第 2 章示例 2.3 下方或实验台打开对照实验。也可在项目根目录运行 `clojure -M -m noc.force-lab`，直接用浏览器打开生成的 `force-lab.html`。单页内含模型输出，无需服务器。
+
+1. 归零，预测两个质量不同的球在同一竖直力下谁更快。前进一步，读出速度增量。
+2. 拖到第 12 步。相同外力下，质量 10 和 2 的球速度分别为 0.12 和 0.60 px/步。只受重力时，两者均为 1.20 px/步。
+3. 切换到位移。用每步先更新速度、再更新位置的顺序，解释为什么第 12 步自由落体位移是 7.8 px。
+
+对照图使用默认参数，与上方可调的 Quil 画布独立。第 28 步示例 2.3 的大球触地，因此图表只取第 0 至 27 步。
 
 ## 在 notebook 中实验
 
@@ -61,6 +86,18 @@ clj-nrepl-eval -p 7878 '(user/reset)'
 ```
 
 首页链接全部章节、书前材料、附录、图片来源与索引。`notebooks/laboratory.clj` 提供参数比较、固定随机种子和输入脚本示例。随附示例编号为 `extra-章号-序号` 或原练习号 `exercise-章号.序号`，每章底部与全书示例目录列出完整映射；`notebook/companion-id` 可按官方源目录定位它们。
+
+## 离线阅读
+
+安装 Python 3 和 Pandoc 后，在项目根目录依次执行以下命令。生成的 `offline/index.html` 可直接在浏览器打开。复制到其他电脑时请保留整个 `offline/` 目录。页面显示导出时的 JVM 求值结果，修改代码后需重新导出。
+
+```sh
+clojure -M:cljs
+clojure -M -m noc.answer-book
+clojure -M -m noc.force-lab
+clojure -M scripts/offline_cells.clj
+python3 scripts/offline.py
+```
 
 ## 验证与导出
 

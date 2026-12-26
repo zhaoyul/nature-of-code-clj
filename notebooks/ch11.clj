@@ -100,6 +100,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch11" 6))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["11.1"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (assoc (ch/bird nil) :brain (learning/brain 4 8 2))
@@ -277,6 +280,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch11" 20))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["11.2" "11.3"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [lifespan 200 max-force 0.1]
@@ -345,6 +351,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch11" 26))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["11.4"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -584,6 +593,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch11" 44))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["11.P"])
 
 ;; ## Clojure 实验 11.6
 

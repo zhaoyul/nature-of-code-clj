@@ -30,6 +30,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 1))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.1"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [angle 0.3]
@@ -60,6 +63,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 4))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.2"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -141,6 +147,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 11))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.3"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：atan(y/x) 只有斜率信息；下一单元使用 atan2 处理象限和垂直方向。")
 
@@ -187,6 +196,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 15))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.4"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [r 75 theta (/ m/pi 4)]
@@ -231,6 +243,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 19))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.5" "3.6"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -289,6 +304,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 25))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.7"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -372,6 +390,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 32))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.8" "3.9"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 {:angle 0 :delta-angle 0.2 :amplitude 100}
@@ -432,6 +453,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 37))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.10" "3.11" "3.12"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -557,6 +581,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 48))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.13"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (letfn [(constrain-length [bob anchor minimum maximum]
@@ -571,6 +598,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 49))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.14"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -672,6 +702,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch03" 58))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["3.15" "3.16" "3.17" "3.P"])
 
 ;; ## Clojure 实验 3.11
 

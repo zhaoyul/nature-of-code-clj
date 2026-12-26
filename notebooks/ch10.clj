@@ -141,6 +141,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch10" 12))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["10.1" "10.2" "10.3"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (require '[noc.learning :as learning])
@@ -179,6 +182,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch10" 16))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["10.4"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -280,6 +286,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch10" 25))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["10.5" "10.6" "10.7" "10.P"])
 
 ;; ## Clojure 实验 10.2
 

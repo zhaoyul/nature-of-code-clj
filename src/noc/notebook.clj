@@ -8,6 +8,8 @@
             [nextjournal.clerk.paths :as paths]
             [nextjournal.clerk.viewer :as viewer]
             [noc.engine :as engine]
+            [noc.force-lab :as force-lab]
+            [noc.answers :as solutions]
             [noc.registry :as registry]))
 
 (def ^:dynamic *asset-base* "/js/")
@@ -117,3 +119,42 @@
                        :let [sym (get (:source-vars spec) f)]
                        :when sym]
                  (println (repl/source-fn sym))))))))
+
+(defn force-comparison []
+  (clerk/with-viewer
+    {:name ::force-comparison
+     :transform-fn viewer/mark-presented
+     :render-fn '(fn [html]
+                   [:iframe {:title "质量与下落速度对照实验"
+                             :sandbox "allow-scripts" :srcDoc html
+                             :style {:width "100%" :height "min(680px, 85vh)"
+                                     :border 0 :border-radius "12px"}}])}
+    {:nextjournal.clerk/width :wide}
+    (force-lab/page)))
+
+(defn- answer-block [label text output?]
+  ;; Keep Clerk's inline-code background out of preformatted blocks.
+  [:div {:style {:margin "12px 0"}}
+   [:div {:style {:font-size "13px" :font-weight 600 :margin-bottom "5px"}} label]
+   [:pre {:style {:margin 0 :padding "12px 14px" :border-radius "7px"
+                  :font-family "ui-monospace, Menlo, monospace"
+                  :font-size "14px" :line-height 1.6 :white-space "pre-wrap"
+                  :overflow-wrap "anywhere" :max-width "100%" :overflow-x "auto"
+                  :background-color (if output? "#e7f4ee" "#1e293b")
+                  :color (if output? "#114c40" "#f1f5f9")}}
+    (str/trimr text)]])
+
+(defn answers [ids]
+  (clerk/html
+   (into [:div {:style {:margin "1rem 0"}}]
+         (for [id ids
+               :let [{:keys [title answer code result repl]}
+                     (solutions/materialize (solutions/by-id id))]]
+           [:details {:style {:border-left "3px solid #138677" :padding "8px 14px"
+                              :margin-bottom "6px"}}
+            [:summary {:style {:cursor "pointer" :font-weight 600}}
+             (str (if (str/ends-with? id ".P") "项目参考方案" "参考答案") "　" id " · " title)]
+            [:p {:style {:margin "10px 0" :line-height 1.65}} answer]
+            (answer-block "Clojure · noc.answers" code false)
+            (answer-block "本次结果" result true)
+            (answer-block "在项目 REPL 中复现" (str "(require 'noc.answers)\n" repl) false)]))))

@@ -104,6 +104,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 7))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.1" "4.2"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
   ;; 从空数组开始.
@@ -272,6 +275,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 21))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.3" "4.4"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [initial (lesson/emitter [320 20])
@@ -311,6 +317,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 24))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.5" "4.6"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -509,6 +518,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 40))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.7"])
+
 ;; ## Clojure 实验 4.4
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -538,6 +550,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 42))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.8"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -709,6 +724,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 55))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.9" "4.10"])
+
 ;; ## Clojure 实验 4.7
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -776,6 +794,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 61))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.11" "4.12"])
+
 ;; ## Clojure 实验 4.8
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -815,6 +836,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 64))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.13"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (letfn [(add-particle [emitter]
@@ -824,6 +848,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch04" 65))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["4.14" "4.P"])
 
 ;; ## Clojure 实验 4.9
 

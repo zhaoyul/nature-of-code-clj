@@ -169,6 +169,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 10))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.1" "5.2" "5.3"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [vehicle lesson/vehicle
@@ -236,6 +239,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 15))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.4"])
+
 ;; ## Clojure 实验 5.2
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -278,6 +284,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 17))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.5"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -352,6 +361,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 22))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.6"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -458,6 +470,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 28))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.7" "5.8"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
   ;; p5.Vector 提供计算点积的方法.
@@ -510,6 +525,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 32))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.9"])
 
 ;; ## Clojure 实验 5.4
 
@@ -778,6 +796,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 49))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.10"])
+
 ;; ## Clojure 实验 5.7
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -817,6 +838,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 51))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.11"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -1020,6 +1044,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 64))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.12" "5.13"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [wind [0.001 0]
@@ -1106,6 +1133,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 70))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.14"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
   ;; 三条鸟群规则
@@ -1163,6 +1193,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 73))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.15"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -1229,6 +1262,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 77))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.16" "5.17" "5.18" "5.19"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -1335,6 +1371,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 84))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.20"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -1485,6 +1524,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch05" 96))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["5.21" "5.P"])
 
 ;; ## Clojure 实验 5.14
 

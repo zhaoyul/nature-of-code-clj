@@ -26,12 +26,34 @@
 (defn navigation-cell [code]
   (str "^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}\n"
        code "\n\n"))
+(def comparison
+  (str (cell "(notebook/force-comparison)")
+       ";; 用同一步数核对图中速度。把 12 改成 0 到 27 之间的整数。\n\n"
+       "(let [n 12]\n"
+       "  (for [id [\"2.2\" \"2.3\"]]\n"
+       "    [id (mapv (fn [b] [(:mass b) (second (:velocity b))])\n"
+       "              (get-in (engine/run id n) [:state :bodies]))]))\n\n"))
+
 (defn experiment [id]
   (str ";; ## Clojure 实验 " id "\n\n"
        (cell (str "(notebook/explanation " (pr-str id) ")"))
        "(notebook/sketch " (pr-str id) ")\n\n"
+       (when (= id "2.3") comparison)
        "(select-keys (:state (engine/run " (pr-str id) " 120))\n"
        "             [:_frame :generation :age :position :velocity :samples :collisions :accuracy])\n\n"))
+
+(defn answer-ids [id text]
+  (when (re-matches #"ch\d+" id)
+    (let [n (parse-long (subs id 2))]
+      (vec
+       (mapcat (fn [[_ label first-id last-id]]
+                 (cond
+                   (= "生态系统项目" label) [(str n ".P")]
+                   last-id (mapv #(str n "." %)
+                                 (range (parse-long (last (str/split first-id #"\.")))
+                                        (inc (parse-long last-id))))
+                   :else [first-id]))
+               (re-seq #"(?m)^[ \t]*(?:#+|\d+\.)[ \t]+(生态系统项目|练习 (\d+\.\d+)(?:-\d+\.(\d+))?)[ \t]*$" text))))))
 
 (defn ported-reading [id part-ids valid-ids]
   (let [layout (edn/read-string (slurp (str "resources/clojure-book/layout/" id ".edn")))
@@ -42,9 +64,12 @@
                  :let [part (:part (first group)) example-id (nth part-ids part)]]
              (str
               (apply str
-                     (for [{:keys [kind index comments]} group]
+                     (for [{:keys [kind index comments text]} group]
                        (if (= kind :markdown)
-                         (navigation-cell (str "(clerk/md (book/prose-part " (pr-str id) " " index "))"))
+                         (let [ids (answer-ids id text)]
+                           (str (navigation-cell (str "(clerk/md (book/prose-part " (pr-str id) " " index "))"))
+                                (when (seq ids)
+                                  (navigation-cell (str "(notebook/answers " (pr-str ids) ")")))))
                          (let [{:keys [source note]} (nth snippets index)]
                            (str (when note (cell (str "(clerk/md " (pr-str (str "Clojure 适配：" note)) ")")))
                                 "^{:nextjournal.clerk/no-cache true}\n(do\n"
@@ -120,6 +145,7 @@
 (write! "notebooks/laboratory.clj"
         (str (header "laboratory" "Clojure / REPL 实验台")
              (navigation-cell "(notebook/links [[\"index.clj\" \"返回目录\"]])")
+             comparison
              ";; 普通 Clojure 数据与函数构成模型。这里的计算与画布使用同一份 `.cljc` 文件。\n\n"
              "(engine/defaults (registry/example \"2.9\"))\n\n"
              ";; ## 使用固定随机种子复现实验\n\n"

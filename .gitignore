@@ -11,3 +11,8 @@ public/build/
 target/
 .DS_Store
 __pycache__/
+
+# Generated offline exports
+/answers.html
+/force-lab.html
+/offline/

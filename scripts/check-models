@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+set -eu
+cd "$(dirname "$0")/.."
+clojure -Sdeps '{:paths ["src" "test" "resources"] :deps {org.clojure/clojurescript {:mvn/version "1.12.145"}}}' \
+  -M -m cljs.main -co '{:target :nodejs :optimizations :none :output-to "target/verify.js" :output-dir "target/verify-out"}' \
+  -c noc.check-models
+node target/verify.js

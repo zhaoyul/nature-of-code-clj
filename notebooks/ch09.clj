@@ -28,6 +28,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch09" 1))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["9.1"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (letfn [(random-character [] (str (char (+ 32 (m/random-int 95)))))
@@ -105,6 +108,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch09" 8))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["9.2" "9.3" "9.4" "9.5" "9.6" "9.7"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 {:mutation 0.01 :population 150}
@@ -112,6 +118,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch09" 9))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["9.8"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -159,6 +168,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch09" 13))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["9.9" "9.10" "9.11" "9.12"])
+
 ;; ## Clojure 实验 9.2
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -185,6 +197,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch09" 15))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["9.13" "9.14"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -256,6 +271,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch09" 21))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["9.P"])
 
 ;; ## Clojure 实验 9.5
 

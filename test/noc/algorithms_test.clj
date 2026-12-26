@@ -1,6 +1,7 @@
 (ns noc.algorithms-test
   (:require [clojure.test :refer [deftest is testing]]
             [noc.math :as m]
+            [noc.force-lab :as lab]
             [noc.learning :as l]
             [noc.chapters.ch07 :as ca]
             [noc.chapters.ch08 :as fractals]
@@ -54,3 +55,22 @@
       (is (< (neural/gesture-loss trained) (* 0.1 (neural/gesture-loss initial))))
       (doseq [{:keys [inputs label]} neural/gesture-data]
         (is (= label (l/best-index (l/predict trained (neural/normalized-input inputs)))))))))
+
+(deftest free-fall-before-contact
+  (doseq [[id accelerations] [["2.2" [0.01 0.05]] ["2.3" [0.1 0.1]]]]
+    (let [trace (lab/samples id)]
+      (is (= 28 (count trace)))
+      (is (= [10 2] (mapv :mass (first trace))))
+      (doseq [[n pair] (map-indexed vector trace)
+              [a {:keys [dy vy]}] (map vector accelerations pair)]
+        (testing (str id " step " n)
+          (is (< (m/abs (- vy (* a n))) 1e-9))
+          (is (< (m/abs (- dy (* 0.5 a n (inc n)))) 1e-9))))))
+  (is (not (.contains (lab/page) "__SAMPLES__"))))
+
+(deftest decision-boundary-directions
+  (is (nil? (neural/decision-boundary [0 0 1])))
+  (is (= [[1/2 -1] [1/2 1]] (neural/decision-boundary [2 0 -1])))
+  (is (= [[-1 1/2] [1 1/2]] (neural/decision-boundary [0 2 -1])))
+  (doseq [[x y] (neural/decision-boundary [1 -1.0e-12 0.25])]
+    (is (< (m/abs (+ x (* -1.0e-12 y) 0.25)) 1.0e-10))))

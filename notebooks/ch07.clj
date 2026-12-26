@@ -148,6 +148,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch07" 11))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["7.1" "7.2" "7.3" "7.4"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：Clojure 棋盘使用 [y x] 索引，即外层为行、内层为列。")
 
@@ -229,6 +232,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch07" 18))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["7.5" "7.6" "7.7"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [board (vec (repeat 3 (vec (repeat 4 nil))))
@@ -290,6 +296,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch07" 23))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["7.8"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (letfn [(hexagon [x y radius]
@@ -304,6 +313,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch07" 24))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["7.9" "7.10" "7.11" "7.12" "7.13" "7.14" "7.P"])
 
 ;; ## Clojure 实验 7.3
 

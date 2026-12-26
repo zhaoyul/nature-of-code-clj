@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码本色 · 练习与解答</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#163335;font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{max-width:1080px;padding:32px 22px;margin:auto}header{border-bottom:1px solid #cdd9d2;padding-bottom:18px}
+h1{font:700 clamp(27px,4vw,40px)/1.4 Georgia,serif;margin:5px 0}p{margin:6px 0 12px}small,.muted{color:#526b66;font-size:14px}
+.kicker{font-size:13px;font-weight:700;color:#08756b;letter-spacing:.14em}button,input,select{font:inherit;color:inherit;border:1px solid #bdcec7;background:white;border-radius:9px;padding:8px 12px}
+button,summary,select{cursor:pointer}button:hover,summary:hover{color:#00685c}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d98439;outline-offset:2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}input{flex:1;min-width:180px}
+#grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;margin-top:24px}
+nav{display:flex;flex-direction:column;gap:4px;align-self:start;position:sticky;top:12px;max-height:92vh;overflow:auto}
+nav button{background:transparent;border:0;display:flex;text-align:left;align-items:center;justify-content:space-between;gap:5px}
+nav button[aria-current=true]{color:white;background:#14534e}nav span{font-size:13px;font-variant-numeric:tabular-nums}
+h2{margin:0 0 14px;font-size:21px}article{background:#fff;border:1px solid #dce3dd;border-radius:14px;padding:18px 22px;margin-bottom:14px;scroll-margin-top:20px}
+h3{margin:0 0 8px;font-size:18px}h3 a{display:inline-block;color:#08756b;text-decoration:none;font:600 15px ui-monospace,monospace;min-width:54px}
+summary{color:#126759;font-weight:600;padding:5px 0}details{border-top:1px solid #e4ebe5;padding-top:6px}
+details[open] summary{margin-bottom:8px}pre{background:#172f32;color:#e4f3ec;border-radius:9px;padding:15px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,monospace;margin:6px 0 12px;tab-size:2}
+.out{background:#e9f4ec;color:#19433b;white-space:pre-wrap;overflow-wrap:anywhere}
+.caption{display:flex;align-items:center;justify-content:space-between;color:#49645c;font-size:14px}
+.caption button{padding:3px 9px}#select{display:none}footer{padding:16px 0;color:#516960;font-size:14px}
+@media(max-width:740px){main{padding:18px 12px}#grid{display:block;margin-top:14px}nav{display:none}#select{display:block;width:100%}article{padding:14px}pre{font-size:13px}}
+@media print{nav,.tools,#select,button{display:none}#grid{display:block}article{break-inside:avoid}pre{white-space:pre-wrap;color:black}}
+</style>
+<main>
+<header><div class="kicker">THE NATURE OF CODE　/　CLOJURE</div>
+<h1>代码本色 · 练习与解答</h1>
+<p>152 道编号练习　·　12 个生态系统项目　·　2024 版中文译稿</p>
+<div class="muted">先读题，再展开解答。开放题给出一种可行方案，代码演示关键步骤。运行结果来自本地 JVM，随机种子为 42。</div>
+</header>
+<div class="tools"><input type="search" id="search" placeholder="查找题号或关键词，如 2.8、摩擦、神经网络" aria-label="搜索全部题目">
+<button id="toggle">展开本页答案</button><select id="select" aria-label="选择章节"></select></div>
+<div class="muted" id="status" role="status"></div>
+<div id="grid"><nav aria-label="章节" id="chapters"></nav><div id="cards"></div></div>
+<footer>题干按译稿摘编，P 表示章末项目。示例使用项目中的函数，在项目根目录启动 Clojure 后可运行每题的复现命令。</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const rows=JSON.parse(document.getElementById('data').textContent);
+const get=id=>document.getElementById(id);
+function make(tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ if(cls)el.className=cls;
+ return el;
+}
+const chapters=[...new Map(rows.map(r=>[r.chapter,r.chapterName]))];
+let current=0, expanded=false;
+function choose(n){
+ current=n;get('search').value='';expanded=false;render();window.scrollTo(0,0);
+}
+for(const [n,title] of chapters){
+ const name=n+'　'+title;
+ const b=make('button',name);
+ b.append(make('span',rows.filter(r=>r.chapter===n).length));
+ b.onclick=()=>choose(n);get('chapters').append(b);
+ const option=make('option',name);option.value=n;get('select').append(option);
+}
+function showCard(r){
+ const article=make('article');article.id='q'+r.id;
+ const header=make('h3'), link=make('a',r.id);
+ link.href='#q'+r.id;link.title='定位这道题';header.append(link,r.title);
+ const d=make('details');d.open=expanded;
+ const cmd="(require 'noc.answers)\n"+r.repl;
+ const line=make('div',undefined,'caption'),copy=make('button','复制复现命令');
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(cmd);copy.textContent='已复制'}catch{copy.textContent='请选中下方命令复制'}};
+ line.append(make('span','项目 REPL'),copy);
+ d.append(make('summary',r.id.endsWith('.P')?'参考方案':'参考答案'),make('p',r.answer),
+ make('small','Clojure　·　noc.answers'),make('pre',r.code.trim()),make('small','运行结果'),
+ make('pre',r.result.trim(),'out'),line,make('pre',cmd));
+ article.append(header,make('p',r.question),d);
+ return article;
+}
+function render(){
+ const q=get('search').value.trim().toLowerCase();
+ const exact=rows.some(r=>r.id.toLowerCase()===q);
+ const items=rows.filter(r=>!q?r.chapter===current:exact?r.id.toLowerCase()===q:
+ [r.id,r.title,r.question,r.answer,r.chapterName,r.code].join(' ').toLowerCase().includes(q));
+ get('status').textContent=(q?'全书搜索':'本章')+' · '+items.length+' 条';
+ get('select').value=current;
+ [...get('chapters').children].forEach((b,i)=>b.setAttribute('aria-current',!q&&current===i));
+ get('cards').replaceChildren(make('h2',q?'搜索结果':'第 '+current+' 章　'+chapters[current][1]));
+ if(!items.length)get('cards').append(make('p','没有匹配项。请换个关键词，或清空搜索框返回章节。'));
+ for(const r of items)get('cards').append(showCard(r));
+ get('toggle').textContent=expanded?'收起本页答案':'展开本页答案';
+}
+function locate(){
+ const target=rows.find(r=>'#q'+r.id===location.hash);
+ if(target){choose(target.chapter);const card=get('q'+target.id);card.querySelector('details').open=true;card.scrollIntoView()}
+ else render();
+}
+get('search').oninput=()=>{expanded=false;render()};
+get('select').onchange=e=>choose(Number(e.target.value));
+get('toggle').onclick=()=>{expanded=!expanded;render()};
+window.addEventListener('hashchange',locate);locate();
+</script>
+</html>

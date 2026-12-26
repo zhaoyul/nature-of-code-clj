@@ -16,12 +16,22 @@
   (let [{:keys [inputs label]} (nth points index)]
     (assoc state :weights (perceptron-train weights inputs label rate) :index (mod (inc index) (count points)) :iterations (inc (:iterations state)))))
 (defn to-canvas [[x y]] [(m/map-range x -1 1 0 640) (m/map-range y -1 1 360 0)])
+(defn decision-boundary
+  "Solve along the larger coefficient so vertical lines need no epsilon."
+  [[wx wy bias]]
+  (cond
+    (and (zero? wx) (zero? wy)) nil
+    (> (m/abs wx) (m/abs wy))
+    (mapv (fn [y] [(/ (- (+ (* wy y) bias)) wx) y]) [-1 1])
+    :else
+    (mapv (fn [x] [x (/ (- (+ (* wx x) bias)) wy)]) [-1 1])))
+
 (defn perceptron-scene [{:keys [weights points iterations]} _]
-  (let [[wx wy bias] weights learned-y (fn [x] (/ (- (+ (* wx x) bias)) (if (< (m/abs wy) 1.0e-6) 1.0e-6 wy)))
+  (let [boundary (decision-boundary weights)
         correct (count (filter #(= (:label %) (perceptron-guess weights (:inputs %))) points))]
     (d/scene (d/background)
              (d/line (to-canvas [-1 (target-y -1)]) (to-canvas [1 (target-y 1)]) d/ink)
-             (d/line (to-canvas [-1 (learned-y -1)]) (to-canvas [1 (learned-y 1)]) d/accent)
+             (when-let [[a b] boundary] (d/line (to-canvas a) (to-canvas b) d/accent))
              (mapcat (fn [{:keys [inputs label]}]
                        (d/circle (to-canvas (take 2 inputs)) 7 (if (= label (perceptron-guess weights inputs)) d/teal d/accent))) points)
              (d/label (str "训练次数 " iterations " · 正确率 " (long (* 100 (/ correct (count points)))) "% · 黑：真实线，红：学习线")))))

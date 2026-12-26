@@ -11,6 +11,16 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (notebook/links [["index.clj" "返回目录"]])
 
+^{:nextjournal.clerk/visibility {:code :hide}}
+(notebook/force-comparison)
+
+;; 用同一步数核对图中速度。把 12 改成 0 到 27 之间的整数。
+
+(let [n 12]
+  (for [id ["2.2" "2.3"]]
+    [id (mapv (fn [b] [(:mass b) (second (:velocity b))])
+              (get-in (engine/run id n) [:state :bodies]))]))
+
 ;; 普通 Clojure 数据与函数构成模型。这里的计算与画布使用同一份 `.cljc` 文件。
 
 (engine/defaults (registry/example "2.9"))

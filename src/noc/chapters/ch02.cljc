@@ -15,7 +15,9 @@
              :one [(body [(/ width 2) 30] 1)]
              :friction [(assoc (body [(/ width 2) (- height 24)] 3) :velocity [5 0])]
              :fluid (mapv #(body [(* (+ % 0.5) (/ width 5)) 30] (m/random 0.5 3)) (range 5))
-             [(body [(* width 0.31) 30] 10) (body [(* width 0.69) 30] 2)])})
+             ;; Both centres start level. Keep the larger disk inside the canvas.
+             (let [y (/ height 2)]
+               [(body [(* width 0.31) y] 10) (body [(* width 0.69) y] 2)]))})
 
 (defn external-forces [mode b {:keys [gravity wind friction drag pressed? height]}]
   (let [gravity-force [0 (if (#{:one :unscaled} mode) gravity (* gravity (:mass b))) ]
@@ -37,7 +39,15 @@
 (defn forces-scene [mode {:keys [bodies]} {:keys [width height]}]
   (d/scene (d/background)
            (when (= mode :fluid) [[:no-stroke] [:fill 24 153 145 70] [:rect 0 (/ height 2) width (/ height 2)]])
-           (mapcat (fn [b] (d/circle (:position b) (* 2 (:radius b)) [218 57 108 120])) bodies)
+           (when (#{:scaled :unscaled} mode)
+             (d/line [0 (/ height 2)] [width (/ height 2)] [190 199 201]))
+           (mapcat (fn [{:keys [position mass radius]}]
+                     (let [[x y] position
+                           pair? (#{:scaled :unscaled} mode)]
+                       (d/scene (d/circle position (* 2 radius)
+                                          (if (and pair? (= mass 10)) [24 153 145 145] [218 57 108 120]))
+                                (when pair? (d/label mass (- x 6) (+ y 4))))))
+                   bodies)
            (d/label (if (= mode :fluid) "点击重置；下半区有流体阻力" "按住鼠标施加风力"))))
 
 (defn attraction-force [source target g]
@@ -76,15 +86,20 @@
            (mapcat (fn [b] (d/circle (:position b) (max 6 (* 16 (:mass b))) [218 57 108 140])) bodies)))
 
 (def force-params
-  {:gravity {:label "重力" :default 0.1 :min 0 :max 0.5 :step 0.01}
+  {:gravity {:label "重力加速度" :default 0.1 :min 0 :max 0.5 :step 0.01}
    :wind {:label "风力" :default 0.1 :min 0 :max 2 :step 0.1}})
 (defn force-example [id title mode]
   {:id id :chapter 2 :title title :width 640 :height 240
    :params (merge force-params
+                  (when (= mode :unscaled)
+                    {:gravity (assoc (:gravity force-params) :label "竖直力 F")})
                   (when (= mode :friction) {:friction {:label "摩擦系数" :default 0.05 :min 0 :max 0.5 :step 0.01}})
                   (when (= mode :fluid) {:drag {:label "阻力系数" :default 0.1 :min 0 :max 0.5 :step 0.01}}))
    :setup (partial forces-setup mode) :step (partial forces-step mode) :scene (partial forces-scene mode)
-   :explanation "每个力除以质量得到加速度；积分后清空加速度，下一帧重新计算合力。"})
+   :explanation (case mode
+                  :unscaled "两个圆内的数字是质量。竖直力 F 相同，a = F/m。重置后走一步，质量为 2 的球速度增量是另一球的几倍？"
+                  :scaled "这次 F = mg，所以 a = g。对照 2.2，观察碰壁前两个圆心能否保持等高。大球半径更大，会先碰到地面。"
+                  "每个力除以质量得到加速度；积分后清空加速度，下一帧重新计算合力。")})
 (defn attraction-example [id title mode n]
   {:id id :chapter 2 :title title :width 640 :height 360
    :params {:G {:label "引力常数" :default 1 :min 0 :max 4 :step 0.1}

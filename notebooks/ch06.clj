@@ -184,6 +184,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 14))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.1"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：圆碰撞通过凸多边形近似进行SAT检测；摩擦参数沿用本求解器的固定系数。")
 
@@ -356,6 +359,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 27))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.2"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [ground (ch/static-body (ch/box-body 10 [320 355] 640 10 1))]
@@ -440,6 +446,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 33))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.3"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [part-a (lesson/translated-shape (ch/rectangle 40 10) [-20 0])
@@ -481,6 +490,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 36))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.4"])
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：该求解器实现连接质心的距离约束，局部锚点均为[0 0]。")
@@ -529,6 +541,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 39))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.5"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：固定世界坐标以静态且不碰撞的锚点表示，零长度约束形成中心铰链。")
 
@@ -570,6 +585,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 42))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.6"])
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：Quil事件转成mouse与pressed?输入；求解器选取鼠标附近的动态刚体，再逐步向目标拉动。")
@@ -659,6 +677,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 48))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.7"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：新接触集合减去上一帧接触集合，形成collisionStart事件；重复接触不重复触发。")
 
@@ -734,6 +755,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 53))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.8" "6.9"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -942,6 +966,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 69))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.10"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：构造函数自动注册改为返回更新后的世界，所有状态变更明确可见。")
 
@@ -996,6 +1023,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 72))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.11"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (binding [m/*rng* (m/seeded 42)]
@@ -1045,6 +1075,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 76))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.12" "6.13"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -1110,6 +1143,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch06" 80))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["6.14" "6.P"])
 
 ;; ## Clojure 实验 6.15
 

@@ -25,7 +25,12 @@
              [[:stroke-weight 3]] (d/line center (m/v+ center result) d/accent)
              (when (= mode :magnitude)
                [[:no-stroke] [:fill 218 57 108] [:rect 10 10 (m/mag v) 10]])
-             (d/label (str "向量长度 " (long (m/mag v))) 12 (- height 12)))))
+             (d/label (str "输入长度 ≈ " (long (m/mag v))
+                         "    输出长度 ≈ " (long (m/mag result))
+                         (case mode
+                           :multiply (str "    k = " factor)
+                           :normalize (if (zero? (m/mag v)) "    零向量没有方向" "    单位方向 × 50")
+                           "")) 12 (- height 12)))))
 
 (defn mover-setup [{:keys [width height mode]}]
   {:position (if (= mode :velocity) [(m/random width) (m/random height)] [(/ width 2) (/ height 2)])

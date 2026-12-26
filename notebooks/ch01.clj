@@ -202,6 +202,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch01" 15))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["1.1" "1.2" "1.3"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (letfn [(vector-subtract [[x y] [vx vy]]
@@ -568,6 +571,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch01" 46))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["1.4"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
   ;; 当前大小超过 max
@@ -621,6 +627,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch01" 49))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["1.5"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
   ;; random2D() 返回指向随机方向的单位向量.
@@ -666,6 +675,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch01" 53))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["1.6"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -749,6 +761,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch01" 61))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["1.7"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：原片段只放了占位符；这里给出可直接运行的向量运算样本。")
 
@@ -827,6 +842,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch01" 67))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["1.8" "1.P"])
 
 ;; ## Clojure 实验 1.10
 

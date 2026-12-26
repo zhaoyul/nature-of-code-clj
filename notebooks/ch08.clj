@@ -204,6 +204,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch08" 16))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["8.1"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (letfn [(koch-line [a b] {:start a :end b})
@@ -269,6 +272,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch08" 22))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["8.2" "8.3" "8.4" "8.5"])
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：加入短树干使坐标原点的平移可见。")
@@ -341,6 +347,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch08" 28))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["8.6"])
+
 ;; ## Clojure 实验 8.5
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -364,6 +373,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch08" 30))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["8.7" "8.8"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -394,6 +406,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch08" 33))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["8.9" "8.10"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -524,6 +539,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch08" 44))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["8.11" "8.12" "8.13" "8.P"])
 
 ;; ## Clojure 实验 8.9
 

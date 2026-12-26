@@ -73,6 +73,8 @@
              :browse? (boolean (some #{"--browse"} args))})
     (catch Throwable e
       (binding [*out* *err*]
+        (when-not @server
+          (throw (ex-info "nREPL 启动失败，请检查监听权限和端口占用。" {} e)))
         (println "启动未完成，nREPL 保持运行；修正错误后执行 (noc.dev/start!)。")
         (.printStackTrace e))))
   @(promise))

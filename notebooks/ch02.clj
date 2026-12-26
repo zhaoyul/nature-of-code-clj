@@ -103,6 +103,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 8))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.1"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (letfn [(make-mover []
@@ -179,6 +182,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 14))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.2"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -286,6 +292,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 23))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.3" "2.4" "2.5"])
+
 ;; ## Clojure 实验 2.2
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
@@ -383,6 +392,16 @@
 
 (notebook/sketch "2.3")
 
+^{:nextjournal.clerk/visibility {:code :hide}}
+(notebook/force-comparison)
+
+;; 用同一步数核对图中速度。把 12 改成 0 到 27 之间的整数。
+
+(let [n 12]
+  (for [id ["2.2" "2.3"]]
+    [id (mapv (fn [b] [(:mass b) (second (:velocity b))])
+              (get-in (engine/run id n) [:state :bodies]))]))
+
 (select-keys (:state (engine/run "2.3" 120))
              [:_frame :generation :age :position :velocity :samples :collisions :accuracy])
 
@@ -404,6 +423,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 33))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.6" "2.7"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -518,6 +540,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 41))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.8" "2.9" "2.10"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -661,6 +686,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 52))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.11"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (let [body (lesson/mover [320 120] 20)
@@ -702,6 +730,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 55))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.12" "2.13"])
 
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：此版本返回施加引力后的目标物体，对应原方法内部调用 body.applyForce。")
@@ -761,6 +792,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 59))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.14"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -852,6 +886,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch02" 64))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["2.15" "2.16" "2.P"])
 
 ;; ## Clojure 实验 2.9
 

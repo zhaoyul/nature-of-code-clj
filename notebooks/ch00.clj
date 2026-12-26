@@ -169,6 +169,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch00" 12))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["0.1" "0.2"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (binding [m/*rng* (m/seeded 42)]
@@ -233,6 +236,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch00" 17))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["0.3"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (binding [m/*rng* (m/seeded 42)]
@@ -296,6 +302,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch00" 23))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["0.4" "0.5"])
+
 ^{:nextjournal.clerk/no-cache true}
 (do
 (binding [m/*rng* (m/seeded 42)]
@@ -338,6 +347,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch00" 26))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["0.6"])
 
 ^{:nextjournal.clerk/no-cache true}
 (do
@@ -445,6 +457,9 @@
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch00" 35))
 
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["0.7"])
+
 ^{:nextjournal.clerk/visibility {:code :hide}}
 (clerk/md "Clojure 适配：以 8×6 像素样本演示同样的 RGBA 索引算法，避免 notebook 输出整个画布的巨大数组。")
 
@@ -496,6 +511,9 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
 (clerk/md (book/prose-part "ch00" 38))
+
+^{:nextjournal.clerk/visibility {:code :hide} :nextjournal.clerk/no-cache true}
+(notebook/answers ["0.8" "0.9" "0.10" "0.P"])
 
 ;; ## Clojure 实验 0.6
 

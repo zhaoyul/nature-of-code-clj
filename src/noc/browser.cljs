@@ -131,7 +131,7 @@
   (text! "pause" "暂停")
   (text! "error" "")
   (doseq [id ["toolbar" "parameters" "help"]]
-    (set! (.. (element id) -style -display) ""))
+    (when-let [el (element id)] (set! (.. el -style -display) "")))
   (reset! images {})
   (reset! asset-status {})
   (let [spec (registry/example id)]
@@ -140,7 +140,7 @@
           state (atom (engine/setup spec @config))
           frame (atom 0)
           running? (atom true)
-          step? (atom false)
+          pending-steps (atom 0)
           clicked? (atom false)
           drawn-frame (atom -1)
           key (atom nil)
@@ -151,10 +151,10 @@
                                               :mouse [(q/mouse-x) (q/mouse-y)]
                                               :pressed? (q/mouse-pressed?)
                                               :clicked? @clicked? :key @key})]
-                       (when (or @running? @step?)
+                       (when (or @running? (pos? @pending-steps))
                          (swap! state #(engine/step spec % env))
                          (swap! frame inc)
-                         (reset! step? false)
+                         (swap! pending-steps #(max 0 (dec %)))
                          (reset! clicked? false))
                        (q/reset-matrix)
                        (q/no-fill)
@@ -207,14 +207,16 @@
       (set! (.-onclick (element "step"))
             (fn [_]
               (reset! running? false)
-              (reset! step? true)
+              (swap! pending-steps inc)
               (text! "pause" "继续")))
-      (set! (.-onclick (element "reset")) (fn [_] (reset-model!)))
+      (set! (.-onclick (element "reset")) (fn [_] (reset! pending-steps 0) (reset-model!)))
       (mount-parameters! spec config)
       (set! (.-nocState js/window) #(clj->js {:id id :frame @frame :state @state :config @config}))
       (set! (.-nocStep js/window)
             (fn [n]
               (reset! running? false)
+              (reset! pending-steps 0)
+              (text! "pause" "继续")
               (dotimes [_ n]
                 (swap! state #(engine/step spec % (merge @config {:frame @frame :mouse [320 180]
                                                                  :pressed? false :clicked? false :key nil})))

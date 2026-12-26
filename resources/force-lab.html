@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>质量会改变下落速度吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f3a;background:#f5f6f1;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:900px;margin:auto;padding:clamp(14px,3vw,30px)}
+header,nav,.values,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small{color:#49616a;letter-spacing:.08em;font-weight:600}h1{font-size:clamp(21px,3.5vw,31px);margin:4px 0}h2{font-size:17px;margin:0}p{margin:6px 0 13px}
+button{color:inherit;background:white;border:1px solid #bacbc8;border-radius:8px;font:inherit;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#193d45;color:white}button:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+article{border:1px solid #d8e0dd;background:white;border-radius:15px;padding:14px;min-width:0}
+.formula{font:italic 19px Georgia,serif;margin:6px 0}svg{display:block;width:100%;font:12px system-ui;overflow:visible}
+.values{font-weight:650;font-size:14px}.values span:first-child{color:#006e69}.values span:last-child{color:#b12d57}
+input{flex:1;min-width:80px;accent-color:#006e69}output{min-width:90px;font-weight:bold}
+aside{padding:12px 16px;background:#e0eee7;border-radius:10px;margin:14px 0}
+@media(max-width:570px){.grid{grid-template-columns:1fr}article{padding:10px}svg{max-height:150px}.controls{gap:5px}button{padding:5px 9px}}
+</style>
+<main>
+<small>第 2 章　/　力与运动　　02.2 — 02.3</small>
+<header><h1>质量会改变下落速度吗？</h1><nav><button id="vy" aria-pressed="true">速度</button><button id="dy" aria-pressed="false">位移</button></nav></header>
+<p>两球从同一高度静止释放。先猜一猜，哪组的两条曲线会重合？</p>
+<div class="grid">
+<article><h2>2.2　施加相同的力</h2><div class="formula">a = F / m　·　F = 0.1</div><svg viewBox="0 0 320 184" role="img" aria-label="相同外力下的两球读数"></svg><div class="values"></div></article>
+<article><h2>2.3　只受重力</h2><div class="formula">a = mg / m = g　·　g = 0.1</div><svg viewBox="0 0 320 184" role="img" aria-label="相同重力加速度下的两球读数"></svg><div class="values"></div></article>
+</div>
+<div class="controls"><output id="time" for="frame"></output><button id="prev" aria-label="上一步">−1</button><input type="range" id="frame" aria-label="共同时间轴" min="0" max="27" value="12"><button id="next" aria-label="下一步">+1</button><button id="reset">归零</button></div>
+<aside id="note" aria-live="polite"></aside>
+<small>向下为正，横轴为步数。取自两个 Clojure 模型的前 27 步，排除地面反弹的影响。</small>
+</main>
+<script>
+const data=__SAMPLES__;
+const el=id=>document.getElementById(id), frame=el('frame');
+let key='vy';
+function render(){
+  const t=Number(frame.value), speed=key==='vy', max=speed?3:40;
+  const x=i=>36+i*10, y=v=>151-126*v/max;
+  el('time').textContent='第 '+t+' / 27 步';
+  el('prev').disabled=t===0; el('next').disabled=t===27;
+  for(const id of ['vy','dy'])el(id).setAttribute('aria-pressed',id===key);
+  document.querySelectorAll('article').forEach((card,j)=>{
+    const rows=data[j], unit=speed?'px/步':'px';
+    let svg='<g fill="#536871"><text x="36" y="14">'+unit+'</text>';
+    for(const n of [0,max/2,max]){
+      svg+='<path stroke="#dce5e6" d="M36 '+y(n)+'h270"/><text x="28" text-anchor="end" y="'+(y(n)+4)+'">'+n+'</text>';
+    }
+    for(const i of [0,9,18,27])svg+='<text x="'+x(i)+'" text-anchor="middle" y="173">'+i+'</text>';
+    svg+='</g><path stroke="#73858b" stroke-dasharray="3 3" d="M'+x(t)+' 22V152"/>';
+    rows[t].forEach((body,k)=>{
+      const color=k?'#bf3560':'#087e78';
+      const points=rows.slice(0,t+1).map((r,i)=>x(i)+','+y(r[k][key])).join(' ');
+      svg+='<polyline fill="none" stroke="'+color+'" stroke-width="'+(k?2.5:4)+'" stroke-dasharray="'+(k?'6 4':'none')+'" points="'+points+'"/>';
+      svg+='<circle cx="'+x(t)+'" cy="'+y(body[key])+'" fill="'+color+'" r="'+(k?3:6)+'"/>';
+    });
+    card.querySelector('svg').innerHTML=svg;
+    card.querySelector('.values').innerHTML=rows[t].map((b,k)=>'<span>'+(k?'┄':'━')+' m='+b.mass+'　'+b[key].toFixed(2)+'</span>').join('');
+  });
+  const metric=speed?'速度':'位移';
+  el('note').textContent=t===0?'此时速度和位移都为零。点击 +1，比较两个质量分别为 10 和 2 的球。':
+    '第 '+t+' 步，相同外力下轻球的'+metric+'是重球的 5 倍。只受重力时，质量在公式中约掉，两球的'+metric+'相同。'+(speed?'切换到位移，想想曲线为什么会弯。':'每步先更新速度，再累加位移，所以 Δy = a · n(n + 1) / 2。');
+}
+frame.oninput=render;
+for(const id of ['vy','dy'])el(id).onclick=()=>{key=id;render()};
+el('prev').onclick=()=>{frame.stepDown();render()};
+el('next').onclick=()=>{frame.stepUp();render()};
+el('reset').onclick=()=>{frame.value=0;render()};
+render();
+</script>
+</html>
